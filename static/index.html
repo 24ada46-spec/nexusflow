@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NexusFlow — AI-Powered Unified Workspace</title>
+  <!-- Google Fonts: Inter & Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Style Sheet -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="dark-theme">
+  <!-- APP CONTAINER -->
+  <div id="app-container">
+    
+    <!-- 1. MARKETING VIEW -->
+    <section id="view-marketing" class="active-view">
+      <header class="navbar">
+        <div class="logo">
+          <i data-lucide="activity" class="text-primary"></i>
+          <span>NexusFlow</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Reviews</a>
+        </nav>
+        <div class="auth-buttons">
+          <button class="btn btn-secondary btn-login-trigger">Log In</button>
+          <button class="btn btn-primary btn-register-trigger">Get Started</button>
+        </div>
+      </header>
+
+      <main class="hero-section">
+        <div class="hero-content">
+          <div class="badge-new">AI-Native Project Workspace</div>
+          <h1>One Workspace. Every Team. <span class="gradient-text">Smarter Projects.</span></h1>
+          <p class="subtitle">Plan projects, manage tasks, collaborate with your team, document knowledge, and use AI to predict project risks — all from one intelligent workspace.</p>
+          <div class="cta-group">
+            <button class="btn btn-primary btn-lg btn-register-trigger">Get Started Free <i data-lucide="arrow-right"></i></button>
+            <button class="btn btn-secondary btn-lg btn-demo-trigger">Explore Demo Accounts</button>
+          </div>
+          <div class="hero-stats">
+            <div><strong>98%</strong> Done Rate</div>
+            <div><strong>10x</strong> Context Switching Saved</div>
+            <div><strong>AI</strong> Risk Forecasting</div>
+          </div>
+        </div>
+      </main>
+    </section>
+
+    <!-- 2. LOGIN VIEW -->
+    <section id="view-login" class="hidden-view auth-container">
+      <div class="auth-card glass">
+        <div class="auth-header">
+          <i data-lucide="activity" class="logo-icon text-primary"></i>
+          <h2>Welcome Back</h2>
+          <p>Login to access your workspace</p>
+        </div>
+        <form id="form-login" class="auth-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input type="email" id="login-email" required placeholder="owner@nexusflow.demo">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+        </form>
+        <div class="auth-footer">
+          <p>Don't have an account? <span class="link-span btn-register-trigger">Sign up</span></p>
+          <p class="mt-2 text-xs text-muted-foreground">Demo Passwords: <code class="text-primary">password123</code></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. REGISTER VIEW -->
+    <section id="view-register" class="hidden-view auth-container">
+      <div class="auth-card glass">
+        <div class="auth-header">
+          <i data-lucide="activity" class="logo-icon text-primary"></i>
+          <h2>Create Account</h2>
+          <p>Join a workspace or start your own free trial</p>
+        </div>
+        <form id="form-register" class="auth-form">
+          <div class="form-group">
+            <label for="register-name">Full Name</label>
+            <input type="text" id="register-name" required placeholder="Jane Doe">
+          </div>
+          <div class="form-group">
+            <label for="register-email">Email Address</label>
+            <input type="email" id="register-email" required placeholder="jane@example.com">
+          </div>
+          <div class="form-group">
+            <label for="register-password">Password</label>
+            <input type="password" id="register-password" required placeholder="At least 6 characters">
+          </div>
+          <div class="form-group">
+            <label for="register-invite">Workspace Invite Code (Optional)</label>
+            <input type="text" id="register-invite" placeholder="NEXUS-XXXXXX">
+            <small class="text-xs text-muted-foreground">Leave blank to create a new organization</small>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Get Started</button>
+        </form>
+        <div class="auth-footer">
+          <p>Already have an account? <span class="link-span btn-login-trigger">Log in</span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WORKSPACE MASTER VIEW -->
+    <section id="view-workspace" class="hidden-view workspace-grid">
+      
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <div class="logo">
+            <i data-lucide="activity" class="text-primary"></i>
+            <span class="logo-text">NexusFlow</span>
+          </div>
+          <div class="workspace-selector shadow-sm">
+            <i data-lucide="layers" class="text-muted-foreground"></i>
+            <span id="active-workspace-name">Nexus Technologies</span>
+          </div>
+        </div>
+        <nav class="sidebar-nav">
+          <button class="nav-item active-nav" data-subview="dashboard">
+            <i data-lucide="layout-dashboard"></i> <span>Dashboard</span>
+          </button>
+          <button class="nav-item" data-subview="projects">
+            <i data-lucide="folder-kanban"></i> <span>Projects</span>
+          </button>
+          <button class="nav-item" data-subview="tasks">
+            <i data-lucide="check-square"></i> <span>Global Tasks</span>
+          </button>
+          <button class="nav-item" data-subview="chat">
+            <i data-lucide="message-square"></i> <span>Team Chat</span>
+          </button>
+          <button class="nav-item" data-subview="wiki">
+            <i data-lucide="book-open"></i> <span>Project Wiki</span>
+          </button>
+          <button class="nav-item" data-subview="copilot">
+            <i data-lucide="sparkles" class="text-primary"></i> <span class="text-primary font-semibold">AI Copilot</span>
+          </button>
+          <button class="nav-item" data-subview="settings">
+            <i data-lucide="settings"></i> <span>Settings</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="user-profile">
+            <img id="user-avatar" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150" alt="Avatar">
+            <div class="user-info">
+              <h4 id="user-name">Jane Doe</h4>
+              <span id="user-role" class="text-xs text-muted-foreground">Workspace Owner</span>
+            </div>
+          </div>
+          <button id="btn-logout" class="btn btn-icon" title="Log Out">
+            <i data-lucide="log-out"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- MAIN CONTENT WRAPPER -->
+      <main class="workspace-main">
+        <!-- TOP NAV -->
+        <header class="topnav">
+          <div class="topnav-left">
+            <h2 id="current-view-title">Dashboard</h2>
+          </div>
+          <div class="topnav-right">
+            <button id="btn-search-trigger" class="search-bar shadow-sm">
+              <i data-lucide="search"></i>
+              <span>Search workspace... (Ctrl + K)</span>
+            </button>
+            <div class="notification-bell">
+              <button id="btn-notifications-trigger" class="btn btn-icon relative">
+                <i data-lucide="bell"></i>
+                <span id="notification-badge" class="badge-alert hidden"></span>
+              </button>
+              <!-- NOTIFICATIONS DROPDOWN -->
+              <div id="notifications-dropdown" class="notifications-card glass hidden shadow-lg">
+                <div class="dropdown-header">
+                  <h3>Notifications</h3>
+                  <button id="btn-mark-all-read" class="btn btn-text text-primary text-xs">Mark all read</button>
+                </div>
+                <div id="notifications-list" class="dropdown-list">
+                  <!-- Dynamic Notifications -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- SUBVIEWS CONTAINER -->
+        <div class="subview-content">
+
+          <!-- A. DASHBOARD VIEW -->
+          <div id="subview-dashboard" class="subview active-subview">
+            <!-- Metrics Row -->
+            <div class="metrics-grid">
+              <div class="metric-card glass glow-active">
+                <div class="metric-header">
+                  <span>Productivity Index</span>
+                  <i data-lucide="sparkles" class="text-primary"></i>
+                </div>
+                <h2 id="metric-productivity">86/100</h2>
+                <p class="text-xs text-muted-foreground mt-2">AI-driven score based on task speed</p>
+              </div>
+              <div class="metric-card glass">
+                <div class="metric-header">
+                  <span>Workspace Health</span>
+                  <i data-lucide="heart" class="text-red-500"></i>
+                </div>
+                <h2 id="metric-health">78/100</h2>
+                <p class="text-xs text-muted-foreground mt-2">Assessments of delayed deadlines</p>
+              </div>
+              <div class="metric-card glass">
+                <div class="metric-header">
+                  <span>Active Projects</span>
+                  <i data-lucide="folder"></i>
+                </div>
+                <h2 id="metric-projects">12</h2>
+                <p class="text-xs text-muted-foreground mt-2">Projects in execution state</p>
+              </div>
+              <div class="metric-card glass">
+                <div class="metric-header">
+                  <span>Completion Rate</span>
+                  <i data-lucide="check-circle" class="text-green-500"></i>
+                </div>
+                <h2 id="metric-completed">82%</h2>
+                <p class="text-xs text-muted-foreground mt-2">Completed workspace tasks</p>
+              </div>
+            </div>
+
+            <!-- Content Split Grid -->
+            <div class="dashboard-split mt-6">
+              <!-- Left Column: Deadlines & Activity -->
+              <div class="split-col-left gap-6">
+                <!-- Upcoming Deadlines -->
+                <div class="card glass">
+                  <div class="card-header">
+                    <h3>Upcoming Deadlines</h3>
+                    <i data-lucide="calendar" class="text-muted-foreground"></i>
+                  </div>
+                  <div id="dashboard-deadlines-list" class="card-list mt-3">
+                    <!-- Dynamic -->
+                  </div>
+                </div>
+
+                <!-- Recent Activities -->
+                <div class="card glass">
+                  <div class="card-header">
+                    <h3>Recent Activity Audit</h3>
+                    <i data-lucide="clipboard-list" class="text-muted-foreground"></i>
+                  </div>
+                  <div id="dashboard-activities-list" class="card-list mt-3">
+                    <!-- Dynamic -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- Right Column: Workspace workloads -->
+              <div class="split-col-right">
+                <div class="card glass h-full">
+                  <div class="card-header">
+                    <h3>Sprint Workload Distribution</h3>
+                    <i data-lucide="bar-chart-2" class="text-muted-foreground"></i>
+                  </div>
+                  <div class="chart-container mt-4">
+                    <canvas id="chart-dashboard-workload"></canvas>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- B. PROJECTS VIEW -->
+          <div id="subview-projects" class="subview hidden-subview">
+            <div class="subview-actions">
+              <button id="btn-create-project-trigger" class="btn btn-primary"><i data-lucide="plus"></i> New Project</button>
+            </div>
+            <div id="projects-list-grid" class="projects-grid-layout mt-6">
+              <!-- Dynamic Projects list -->
+            </div>
+          </div>
+
+          <!-- C. PROJECT DETAIL VIEW -->
+          <div id="subview-project-details" class="subview hidden-subview">
+            <!-- Project sub-nav -->
+            <div class="project-details-header">
+              <div>
+                <h3 id="detail-project-name">AI DevMate</h3>
+                <p id="detail-project-desc" class="text-sm text-muted-foreground">An AI-native developer companion.</p>
+              </div>
+              <div class="project-nav-tabs">
+                <button class="project-tab-btn active-project-tab" data-tab="board">Kanban Board</button>
+                <button class="project-tab-btn" data-tab="sprints">Sprints</button>
+                <button class="project-tab-btn" data-tab="analytics">Analytics</button>
+                <button class="project-tab-btn" data-tab="wiki-tab">Wiki Pages</button>
+              </div>
+            </div>
+
+            <!-- Project views contents -->
+            <div class="project-tab-contents mt-6">
+              
+              <!-- 1. KANBAN BOARD TAB -->
+              <div id="project-tab-board" class="project-tab active-tab">
+                <div class="board-actions">
+                  <button id="btn-create-task-trigger" class="btn btn-primary"><i data-lucide="plus"></i> Add Task</button>
+                  <button id="btn-ai-risk-trigger" class="btn btn-secondary text-primary glow-active"><i data-lucide="sparkles"></i> Predict Project Risk</button>
+                </div>
+                <!-- Kanban columns -->
+                <div class="kanban-grid mt-6">
+                  <div class="kanban-col" data-status="TODO">
+                    <div class="col-header bg-slate-900">
+                      <span>To Do</span>
+                      <span class="task-count-badge" id="count-todo">0</span>
+                    </div>
+                    <div class="kanban-tasks" id="tasks-todo"></div>
+                  </div>
+                  <div class="kanban-col" data-status="IN_PROGRESS">
+                    <div class="col-header bg-indigo-950">
+                      <span>In Progress</span>
+                      <span class="task-count-badge" id="count-inprogress">0</span>
+                    </div>
+                    <div class="kanban-tasks" id="tasks-inprogress"></div>
+                  </div>
+                  <div class="kanban-col" data-status="CODE_REVIEW">
+                    <div class="col-header bg-violet-950">
+                      <span>Code Review</span>
+                      <span class="task-count-badge" id="count-codereview">0</span>
+                    </div>
+                    <div class="kanban-tasks" id="tasks-codereview"></div>
+                  </div>
+                  <div class="kanban-col" data-status="TESTING">
+                    <div class="col-header bg-fuchsia-950">
+                      <span>Testing</span>
+                      <span class="task-count-badge" id="count-testing">0</span>
+                    </div>
+                    <div class="kanban-tasks" id="tasks-testing"></div>
+                  </div>
+                  <div class="kanban-col" data-status="COMPLETED">
+                    <div class="col-header bg-emerald-950">
+                      <span>Completed</span>
+                      <span class="task-count-badge" id="count-completed">0</span>
+                    </div>
+                    <div class="kanban-tasks" id="tasks-completed"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. SPRINTS TAB -->
+              <div id="project-tab-sprints" class="project-tab hidden-tab">
+                <div class="sprints-layout">
+                  <!-- Sprint actions & capacity -->
+                  <div class="sprint-header-row">
+                    <button id="btn-create-sprint-trigger" class="btn btn-secondary"><i data-lucide="plus"></i> Schedule New Sprint</button>
+                  </div>
+                  <div id="sprints-accordion" class="sprints-accordion mt-4">
+                    <!-- Dynamic Sprints items -->
+                  </div>
+                </div>
+              </div>
+
+              <!-- 3. ANALYTICS TAB -->
+              <div id="project-tab-analytics" class="project-tab hidden-tab">
+                <div class="analytics-grid">
+                  <div class="analytics-card glass">
+                    <h3>Sprint Completion Velocity</h3>
+                    <div class="chart-box mt-4">
+                      <canvas id="chart-sprint-velocity"></canvas>
+                    </div>
+                  </div>
+                  <div class="analytics-card glass">
+                    <h3>Tasks Status Share</h3>
+                    <div class="chart-box mt-4">
+                      <canvas id="chart-task-status-pie"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 4. WIKI PAGES TAB -->
+              <div id="project-tab-wiki-tab" class="project-tab hidden-tab">
+                <div class="wiki-layout">
+                  <div class="wiki-sidebar">
+                    <div class="wiki-sidebar-header">
+                      <h4>Documents</h4>
+                      <button id="btn-create-wiki-trigger" class="btn btn-icon btn-sm" title="New Page"><i data-lucide="plus"></i></button>
+                    </div>
+                    <div id="wiki-pages-list" class="wiki-pages-nav mt-3">
+                      <!-- Dynamic Page titles list -->
+                    </div>
+                  </div>
+                  <div class="wiki-content-card glass">
+                    <div id="wiki-editor-view" class="wiki-viewer">
+                      <h2 id="wiki-active-title">Select a Page</h2>
+                      <div id="wiki-active-body" class="wiki-body mt-4">Select or create a documentation page in the left pane.</div>
+                      <button id="btn-edit-wiki" class="btn btn-secondary mt-6 hidden">Edit Document</button>
+                    </div>
+                    <form id="wiki-edit-form" class="wiki-editor hidden">
+                      <div class="form-group">
+                        <label for="wiki-title-input">Title</label>
+                        <input type="text" id="wiki-title-input" required class="form-control">
+                      </div>
+                      <div class="form-group mt-4">
+                        <label for="wiki-content-input">Content (Markdown supported)</label>
+                        <textarea id="wiki-content-input" rows="15" required class="form-control"></textarea>
+                      </div>
+                      <div class="editor-buttons mt-4">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" id="btn-cancel-wiki" class="btn btn-secondary">Cancel</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- D. GLOBAL TASKS LIST VIEW -->
+          <div id="subview-tasks" class="subview hidden-subview">
+            <div class="card glass">
+              <div class="card-header">
+                <h3>Global Tasks Feed</h3>
+              </div>
+              <div class="table-container mt-4">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Title</th>
+                      <th>Project</th>
+                      <th>Priority</th>
+                      <th>Status</th>
+                      <th>Assignee</th>
+                      <th>Due Date</th>
+                    </tr>
+                  </thead>
+                  <tbody id="global-tasks-table-body">
+                    <!-- Dynamic -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- E. CHAT VIEW -->
+          <div id="subview-chat" class="subview hidden-subview chat-subview-layout">
+            <div class="chat-sidebar">
+              <div class="channel-group">
+                <h4>Channels</h4>
+                <div class="channels-list">
+                  <button class="chat-target-btn active-chat-target" data-type="channel" data-target="general"># general</button>
+                  <button class="chat-target-btn" data-type="channel" data-target="development"># development</button>
+                </div>
+              </div>
+              <div class="channel-group mt-6">
+                <h4>Direct Messages</h4>
+                <div id="chat-dm-list" class="channels-list">
+                  <!-- Dynamic Members DMs -->
+                </div>
+              </div>
+            </div>
+            <div class="chat-container-card glass">
+              <div class="chat-header">
+                <h3 id="active-chat-title"># general</h3>
+              </div>
+              <div id="chat-messages-box" class="chat-messages">
+                <!-- Messages -->
+              </div>
+              <form id="chat-send-form" class="chat-input-bar">
+                <input type="text" id="chat-message-input" autocomplete="off" required placeholder="Send message to team...">
+                <button type="submit" class="btn btn-primary">Send</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- F. AI ASSISTANT VIEW -->
+          <div id="subview-copilot" class="subview hidden-subview copilot-layout">
+            <div class="copilot-card glass">
+              <div class="copilot-header">
+                <i data-lucide="sparkles" class="logo-icon text-primary"></i>
+                <div>
+                  <h3>AI Project Copilot</h3>
+                  <p class="text-xs text-muted-foreground">Ask questions about sprint velocity, risk factors, or workloads</p>
+                </div>
+              </div>
+              <div id="copilot-chat-box" class="copilot-messages">
+                <div class="copilot-message ai-message">
+                  <p>Hello! I am your NexusFlow Assistant. I can audit workloads, predict sprint delivery risks, and prioritize tickets. Try asking me:</p>
+                  <ul class="suggestion-list">
+                    <li class="suggestion-item">"Which tasks are putting this sprint at risk?"</li>
+                    <li class="suggestion-item">"Who is overloaded?"</li>
+                    <li class="suggestion-item">"What are our top priorities?"</li>
+                  </ul>
+                </div>
+              </div>
+              <form id="copilot-send-form" class="copilot-input-bar">
+                <input type="text" id="copilot-query-input" autocomplete="off" required placeholder="Ask a question about the project...">
+                <button type="submit" class="btn btn-primary">Ask Copilot</button>
+              </form>
+            </div>
+          </div>
+
+          <!-- G. SETTINGS VIEW -->
+          <div id="subview-settings" class="subview hidden-subview">
+            <div class="settings-layout gap-6">
+              
+              <!-- Workspace Members Admin -->
+              <div class="card glass">
+                <div class="card-header border-b pb-4">
+                  <div>
+                    <h3>Workspace Member Management</h3>
+                    <p class="text-xs text-muted-foreground mt-1">Invite and change roles of team members</p>
+                  </div>
+                  <button id="btn-invite-member-trigger" class="btn btn-primary btn-sm"><i data-lucide="user-plus"></i> Invite User</button>
+                </div>
+                <div class="table-container mt-4">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Department</th>
+                        <th>Role</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settings-members-table-body">
+                      <!-- Dynamic -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Admin Audit Activity Logs -->
+              <div class="card glass">
+                <div class="card-header border-b pb-4">
+                  <div>
+                    <h3>Security Audit Log</h3>
+                    <p class="text-xs text-muted-foreground mt-1">Workspace administrator operations log stream</p>
+                  </div>
+                </div>
+                <div class="table-container mt-4 max-h-[300px] overflow-y-auto">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Time</th>
+                        <th>Operator</th>
+                        <th>Operation Description</th>
+                        <th>Type</th>
+                      </tr>
+                    </thead>
+                    <tbody id="settings-audit-table-body">
+                      <!-- Dynamic -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </main>
+    </section>
+
+  </div>
+
+  <!-- --- MODAL DIALOGS --- -->
+
+  <!-- A. CREATE PROJECT DIALOG -->
+  <div id="modal-create-project" class="modal-overlay hidden-modal">
+    <div class="modal-card glass shadow-lg">
+      <div class="modal-header">
+        <h3>Create New Project</h3>
+        <button class="btn btn-icon btn-modal-close" data-modal="modal-create-project"><i data-lucide="x"></i></button>
+      </div>
+      <form id="form-create-project" class="modal-form">
+        <div class="form-group">
+          <label for="new-project-name">Project Name</label>
+          <input type="text" id="new-project-name" required placeholder="e.g. AI DevMate">
+        </div>
+        <div class="form-group mt-4">
+          <label for="new-project-desc">Description</label>
+          <textarea id="new-project-desc" rows="3" placeholder="Provide a brief summary..."></textarea>
+        </div>
+        <div class="form-row mt-4">
+          <div class="form-group">
+            <label for="new-project-priority">Priority</label>
+            <select id="new-project-priority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+              <option value="URGENT">Urgent</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-project-deadline">Deadline</label>
+            <input type="date" id="new-project-deadline">
+          </div>
+        </div>
+        <div class="modal-footer mt-6">
+          <button type="button" class="btn btn-secondary btn-modal-close" data-modal="modal-create-project">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- B. CREATE TASK DIALOG -->
+  <div id="modal-create-task" class="modal-overlay hidden-modal">
+    <div class="modal-card glass shadow-lg">
+      <div class="modal-header">
+        <h3>Add Project Task</h3>
+        <button class="btn btn-icon btn-modal-close" data-modal="modal-create-task"><i data-lucide="x"></i></button>
+      </div>
+      <form id="form-create-task" class="modal-form">
+        <div class="form-group">
+          <label for="new-task-title">Task Title</label>
+          <input type="text" id="new-task-title" required placeholder="e.g. Code auth routers">
+        </div>
+        <div class="form-group mt-4">
+          <label for="new-task-desc">Description</label>
+          <textarea id="new-task-desc" rows="3" placeholder="Describe the acceptance criteria..."></textarea>
+        </div>
+        <div class="form-row mt-4">
+          <div class="form-group">
+            <label for="new-task-points">Story Points</label>
+            <input type="number" id="new-task-points" value="1" min="0">
+          </div>
+          <div class="form-group">
+            <label for="new-task-priority">Priority</label>
+            <select id="new-task-priority">
+              <option value="LOW">Low</option>
+              <option value="MEDIUM" selected>Medium</option>
+              <option value="HIGH">High</option>
+              <option value="URGENT">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row mt-4">
+          <div class="form-group">
+            <label for="new-task-assignee">Assignee</label>
+            <select id="new-task-assignee">
+              <option value="">Unassigned</option>
+              <!-- Dynamic -->
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="new-task-sprint">Sprint Placement</label>
+            <select id="new-task-sprint">
+              <option value="">Backlog</option>
+              <!-- Dynamic -->
+            </select>
+          </div>
+        </div>
+        <div class="form-group mt-4">
+          <label for="new-task-due">Due Date</label>
+          <input type="date" id="new-task-due">
+        </div>
+        <div class="modal-footer mt-6">
+          <button type="button" class="btn btn-secondary btn-modal-close" data-modal="modal-create-task">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- C. TASK DETAILS DIALOG -->
+  <div id="modal-task-details" class="modal-overlay hidden-modal">
+    <div class="modal-card glass shadow-lg max-w-[650px]">
+      <div class="modal-header">
+        <h3 id="task-detail-title">Task Title</h3>
+        <button class="btn btn-icon btn-modal-close" data-modal="modal-task-details"><i data-lucide="x"></i></button>
+      </div>
+      <div class="task-details-split mt-4">
+        <!-- Left Side: Details & Subtasks & Comments -->
+        <div class="task-detail-main">
+          <p id="task-detail-desc" class="text-sm">Task Description goes here.</p>
+          
+          <!-- Subtasks Section -->
+          <div class="detail-section mt-6">
+            <h4>Checklist</h4>
+            <div id="task-detail-subtasks" class="subtasks-list mt-2">
+              <!-- Dynamic -->
+            </div>
+            <form id="form-add-subtask" class="subtask-add-bar mt-2">
+              <input type="text" id="new-subtask-title" required placeholder="Add item...">
+              <button type="submit" class="btn btn-secondary btn-sm">Add</button>
+            </form>
+          </div>
+
+          <!-- Comments Section -->
+          <div class="detail-section mt-6">
+            <h4>Discussion</h4>
+            <div id="task-detail-comments" class="comments-list mt-2">
+              <!-- Dynamic -->
+            </div>
+            <form id="form-add-comment" class="comment-add-bar mt-3">
+              <input type="text" id="new-comment-content" required placeholder="Write a comment...">
+              <button type="submit" class="btn btn-primary btn-sm">Post</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Side: Sidebar stats & Actions -->
+        <div class="task-detail-side">
+          <div class="detail-widget">
+            <span class="label">Priority</span>
+            <span id="task-detail-priority-badge" class="badge">HIGH</span>
+          </div>
+          <div class="detail-widget mt-4">
+            <span class="label">Status</span>
+            <select id="task-detail-status-select" class="form-control">
+              <option value="BACKLOG">Backlog</option>
+              <option value="TODO">To Do</option>
+              <option value="IN_PROGRESS">In Progress</option>
+              <option value="CODE_REVIEW">Code Review</option>
+              <option value="TESTING">Testing</option>
+              <option value="COMPLETED">Completed</option>
+            </select>
+          </div>
+          <div class="detail-widget mt-4">
+            <span class="label">Story Points</span>
+            <span id="task-detail-points" class="font-bold">5 SP</span>
+          </div>
+          <div class="detail-widget mt-4">
+            <span class="label">Assignee</span>
+            <span id="task-detail-assignee" class="font-semibold">Alice Cooper</span>
+          </div>
+          <div class="detail-widget mt-4">
+            <span class="label">Due Date</span>
+            <span id="task-detail-due" class="text-sm">2026-08-20</span>
+          </div>
+
+          <!-- Time tracking -->
+          <div class="detail-widget mt-6 border-t pt-4">
+            <span class="label">Logged Time</span>
+            <span id="task-detail-time" class="font-semibold">0 hrs</span>
+            <form id="form-add-timelog" class="mt-2">
+              <input type="number" id="new-timelog-minutes" min="1" required placeholder="Minutes...">
+              <button type="submit" class="btn btn-secondary btn-block btn-sm mt-1">Log Time</button>
+            </form>
+          </div>
+
+          <!-- AI Prioritize Action -->
+          <button id="btn-ai-prioritize-trigger" class="btn btn-secondary text-primary glow-active mt-6 btn-block">
+            <i data-lucide="sparkles"></i> AI Prioritize Task
+          </button>
+          
+          <button id="btn-delete-task" class="btn btn-destructive btn-block mt-2">Delete Task</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D. INVITE MEMBER DIALOG -->
+  <div id="modal-invite-member" class="modal-overlay hidden-modal">
+    <div class="modal-card glass shadow-lg">
+      <div class="modal-header">
+        <h3>Invite Workspace Member</h3>
+        <button class="btn btn-icon btn-modal-close" data-modal="modal-invite-member"><i data-lucide="x"></i></button>
+      </div>
+      <form id="form-invite-member" class="modal-form">
+        <div class="form-group">
+          <label for="invite-email">Member Email</label>
+          <input type="email" id="invite-email" required placeholder="e.g. member@nexusflow.demo">
+        </div>
+        <div class="form-group mt-4">
+          <label for="invite-role">Workspace Role</label>
+          <select id="invite-role">
+            <option value="MEMBER" selected>Team Member (Developer)</option>
+            <option value="MANAGER">Project Manager</option>
+            <option value="ADMIN">Operations Admin</option>
+            <option value="CLIENT">External Client</option>
+          </select>
+        </div>
+        <div class="form-group mt-4">
+          <label for="invite-dept">Department</label>
+          <input type="text" id="invite-dept" placeholder="e.g. Engineering">
+        </div>
+        <div class="modal-footer mt-6">
+          <button type="button" class="btn btn-secondary btn-modal-close" data-modal="modal-invite-member">Cancel</button>
+          <button type="submit" class="btn btn-primary">Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- E. AI ASSESS DIALOG -->
+  <div id="modal-ai-assess" class="modal-overlay hidden-modal">
+    <div class="modal-card glass shadow-lg max-w-[500px]">
+      <div class="modal-header">
+        <h3>AI Assistant Analysis</h3>
+        <button class="btn btn-icon btn-modal-close" data-modal="modal-ai-assess"><i data-lucide="x"></i></button>
+      </div>
+      <div id="ai-assess-body" class="mt-4">
+        <!-- Dynamic AI prioritization/risk prediction output -->
+      </div>
+      <div class="modal-footer mt-6">
+        <button type="button" class="btn btn-primary btn-modal-close" data-modal="modal-ai-assess">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- F. GLOBAL COMMAND PALETTE SEARCH -->
+  <div id="modal-search" class="modal-overlay hidden-modal search-modal-overlay">
+    <div class="search-palette glass shadow-2xl">
+      <div class="search-input-wrapper">
+        <i data-lucide="search"></i>
+        <input type="text" id="global-search-input" autocomplete="off" placeholder="Type to search projects, tasks, or wiki pages...">
+      </div>
+      <div id="global-search-results" class="search-results-list">
+        <!-- Results show here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript App Logic -->
+  <script src="/app.js"></script>
+</body>
+</html>

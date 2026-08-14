@@ -1,0 +1,323 @@
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id               String            @id @default(uuid())
+  email            String            @unique
+  passwordHash     String
+  name             String
+  avatarUrl        String?
+  department       String?
+  status           String            @default("ACTIVE") // ACTIVE, SUSPENDED
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  memberships      WorkspaceMember[]
+  projectMembers   ProjectMember[]
+  assignedTasks    Task[]            @relation("TaskAssignee")
+  reportedTasks    Task[]            @relation("TaskReporter")
+  comments         Comment[]
+  wikiPages        WikiPage[]
+  timeLogs         TimeLog[]
+  notifications    Notification[]
+  sentMessages     Message[]         @relation("MessageSender")
+  receivedMessages Message[]         @relation("MessageRecipient")
+  activityLogs     ActivityLog[]
+  issues           Issue[]
+  attachments      Attachment[]
+}
+
+model Organization {
+  id         String      @id @default(uuid())
+  name       String
+  logoUrl    String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  workspaces Workspace[]
+}
+
+model Workspace {
+  id             String            @id @default(uuid())
+  name           String
+  logoUrl        String?
+  inviteCode     String            @unique
+  organizationId String?
+  organization   Organization?     @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  members        WorkspaceMember[]
+  projects       Project[]
+  notifications  Notification[]
+  messages       Message[]
+  activityLogs   ActivityLog[]
+  labels         Label[]
+  integrations   Integration[]
+  settings       Settings[]
+}
+
+model WorkspaceMember {
+  id         String    @id @default(uuid())
+  workspaceId String
+  workspace  Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  userId     String
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role       String    @default("MEMBER") // OWNER, ADMIN, MANAGER, MEMBER, CLIENT
+  department String?
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+
+  @@unique([workspaceId, userId])
+}
+
+model Role {
+  id          String   @id @default(uuid())
+  name        String   // OWNER, ADMIN, MANAGER, MEMBER, CLIENT
+  description String?
+  permissions String   // JSON string or comma-separated values (e.g. "task:create,task:edit")
+}
+
+model Project {
+  id          String          @id @default(uuid())
+  name        String
+  description String?
+  status      String          @default("PLANNING") // PLANNING, ACTIVE, PAUSED, COMPLETED
+  priority    String          @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  deadline    DateTime?
+  workspaceId String
+  workspace   Workspace       @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  members     ProjectMember[]
+  tasks       Task[]
+  sprints     Sprint[]
+  wikiPages   WikiPage[]
+  meetings    Meeting[]
+  attachments Attachment[]
+  issues      Issue[]
+  activity    ActivityLog[]
+}
+
+model ProjectMember {
+  id        String   @id @default(uuid())
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  role      String   @default("MEMBER") // MANAGER, MEMBER, GUEST
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([projectId, userId])
+}
+
+model Sprint {
+  id          String    @id @default(uuid())
+  name        String
+  goal        String?
+  capacity    Int       @default(0)
+  startDate   DateTime?
+  endDate     DateTime?
+  status      String    @default("PLANNED") // PLANNED, ACTIVE, COMPLETED
+  projectId   String
+  project     Project   @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  tasks       Task[]
+}
+
+model Task {
+  id          String       @id @default(uuid())
+  title       String
+  description String?
+  storyPoints Int          @default(0)
+  priority    String       @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  status      String       @default("TODO") // BACKLOG, TODO, IN_PROGRESS, CODE_REVIEW, TESTING, COMPLETED
+  dueDate     DateTime?
+  assigneeId  String?
+  assignee    User?        @relation("TaskAssignee", fields: [assigneeId], references: [id], onDelete: SetNull)
+  reporterId  String?
+  reporter    User?        @relation("TaskReporter", fields: [reporterId], references: [id], onDelete: SetNull)
+  projectId   String
+  project     Project      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  sprintId    String?
+  sprint      Sprint?      @relation(fields: [sprintId], references: [id], onDelete: SetNull)
+  parentTaskId String?
+  parentTask  Task?        @relation("Subtasks", fields: [parentTaskId], references: [id], onDelete: SetNull)
+  subtasks    Task[]       @relation("Subtasks")
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  comments    Comment[]
+  attachments Attachment[]
+  timeLogs    TimeLog[]
+  issues      Issue[]
+  activity    ActivityLog[]
+  taskLabels  TaskLabel[]
+}
+
+model Label {
+  id          String      @id @default(uuid())
+  name        String
+  color       String      @default("#6B7280")
+  workspaceId String
+  workspace   Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  taskLabels  TaskLabel[]
+}
+
+model TaskLabel {
+  id      String @id @default(uuid())
+  taskId  String
+  task    Task   @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  labelId String
+  label   Label  @relation(fields: [labelId], references: [id], onDelete: Cascade)
+
+  @@unique([taskId, labelId])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  taskId    String
+  task      Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Attachment {
+  id        String   @id @default(uuid())
+  filename  String
+  url       String
+  mimeType  String
+  size      Int
+  taskId    String?
+  task      Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  projectId String?
+  project   Project? @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
+
+model WikiPage {
+  id        String     @id @default(uuid())
+  title     String
+  content   String
+  parentId  String?
+  parent    WikiPage?  @relation("WikiPageHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children  WikiPage[] @relation("WikiPageHierarchy")
+  projectId String
+  project   Project    @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+}
+
+model Meeting {
+  id        String   @id @default(uuid())
+  title     String
+  agenda    String?
+  date      DateTime
+  startTime String?
+  endTime   String?
+  notes     String?
+  aiSummary String?
+  projectId String
+  project   Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model TimeLog {
+  id               String   @id @default(uuid())
+  description      String?
+  durationMinutes  Int
+  date             DateTime @default(now())
+  taskId           String
+  task             Task     @relation(fields: [taskId], references: [id], onDelete: Cascade)
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model Notification {
+  id          String    @id @default(uuid())
+  title       String
+  message     String
+  type        String    @default("INFO") // INFO, ASSIGNMENT, COMMENT, MENTION, ALERT
+  read        Boolean   @default(false)
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+}
+
+model Message {
+  id          String     @id @default(uuid())
+  content     String
+  channelName String?    // e.g. "general", "development", or null for DM
+  recipientId String?    // user ID for DMs
+  recipient   User?      @relation("MessageRecipient", fields: [recipientId], references: [id], onDelete: SetNull)
+  senderId    String
+  sender      User       @relation("MessageSender", fields: [senderId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+}
+
+model ActivityLog {
+  id          String     @id @default(uuid())
+  description String
+  actionType  String     // CREATE, UPDATE, DELETE, MOVE, AUTH
+  userId      String
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  projectId   String?
+  project     Project?   @relation(fields: [projectId], references: [id], onDelete: SetNull)
+  taskId      String?
+  task        Task?      @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  createdAt   DateTime   @default(now())
+}
+
+model Issue {
+  id          String   @id @default(uuid())
+  title       String
+  description String?
+  status      String   @default("OPEN") // OPEN, RESOLVED, CLOSED
+  priority    String   @default("MEDIUM") // LOW, MEDIUM, HIGH, URGENT
+  taskId      String?
+  task        Task?    @relation(fields: [taskId], references: [id], onDelete: SetNull)
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Integration {
+  id          String    @id @default(uuid())
+  type        String    // GITHUB, SLACK, CALENDAR
+  config      String    // JSON configuration string
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Settings {
+  id          String    @id @default(uuid())
+  key         String
+  value       String
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+}
